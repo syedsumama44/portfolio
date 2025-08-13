@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<style>
+    {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.navname {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.aboveoption {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.topbox a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.topbox a:hover {
+  color: #0077b6;
+}
+
+/* Hamburger Menu */
+#toggle {
+  display: none;
+}
+
+.hicon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+}
+
+.leftopt {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  padding: 1rem;
+}
+
+.ham-opt {
+  padding: 1rem 0;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+.ham-opt:hover {
+  color: #0077b6;
+}
+
+/* Hero Section */
+section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background-color: #f0f4f8;
+}
+
+.profilephoto img {
+  width: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sectiontext {
+  max-width: 500px;
+  margin-left: 2rem;
+  text-align: center;
+}
+
+.hello {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.name {
+  font-size: 2.5rem;
+  color: #222;
+}
+
+.job {
+  font-size: 1.5rem;
+  color: #555;
+}
+
+.twobuttons {
+  margin-top: 1rem;
+}
+
+.samebutton {
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.cv {
+  background-color: #0077b6;
+  color: white;
+}
+
+.contact {
+  background-color: transparent;
+  border: 2px solid #0077b6;
+  color: #0077b6;
+}
+
+.inandgit {
+  margin-top: 1rem;
+}
+
+.clickicons {
+  font-size: 1.5rem;
+  margin: 0 0.5rem;
+  color: #333;
+  transition: transform 0.3s;
+}
+
+.clickicons:hover {
+  color: #0077b6;
+  transform: scale(1.2);
+}
+
+/* About Section */
+.midabout {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.knowmore {
+  color: #0077b6;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.aboutme {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.exedu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.midphoto img {
+  max-width: 300px;
+  margin: 1rem;
+}
+
+.sep {
+  max-width: 600px;
+  margin: 1rem;
+}
+
+.topsep {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.experience, .education {
+  text-align: center;
+}
+
+.icon {
+  width: 50px;
+  margin-bottom: 0.5rem;
+}
+
+.sepeducontent {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Experience Section */
+.experience-details-container {
+  padding: 2rem;
+}
+
+.about-containers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.details-container {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  width: 300px;
+}
+
+.experience-sub-title {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #0077b6;
+}
+
+.article-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+article {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* Projects Section */
+.portfolio-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.project-card-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.project-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.project-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.project-title {
+  margin: 1rem 0;
+}
+
+.project-buttons .btn {
+  margin: 0.3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid #0077b6;
+  color: #0077b6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-buttons .btn:hover {
+  background: #0077b6;
+  color: white;
+}
+
+/* Contact Section */
+.contact-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+.contact-box {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.contact-link:hover {
+  color: #0077b6;
+}
+
+/* Footer */
+.contact-footer {
+  margin-top: 2rem;
+  padding: 2rem 1rem;
+  background-color: #f1f1f1;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.botan {
+  text-decoration: none;
+  color: #333;
+}
+
+.botan:hover {
+  color: #0077b6;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .aboveoption {
+    display: none;
+  }
+
+  .hicon {
+    display: flex;
+  }
+
+  #toggle:checked ~ .leftopt {
+    display: flex;
+  }
+
+  .sectiontext {
+    margin: 2rem 0 0 0;
+  }
+
+  .topsep {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-box {
+    flex-direction: column;
+  }
+
+  .about-containers {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+</style>
+<body>
+    <nav>
+        <div class="navname">
+            Syed sumama
+        </div>
+        <div class="aboveoption">
+            <div class="topbox"><a href="#mabout" class="under">About</a></div>
+            <div class="topbox"><a href="#mexp" class="under">Experience</a></div>
+            <div class="topbox"><a href="#mproj" class="under">Projects</a></div>
+            <div class="topbox"><a href="#mcont" class="under">Contact</a></div>
+        </div>
+
+        <input type="checkbox" id="toggle">
+        <label for="toggle" class="hicon">
+            <div class="bar bar1"></div>
+            <div class="bar bar2"></div>
+            <div class="bar bar3"></div>
+        </label>
+        <span class="leftopt">
+          <a href="#mabout" class="ham-opt">About</a>
+          <a href="#mexp" class="ham-opt">Experience</a>
+          <a href="#mproj" class="ham-opt">Projects</a>
+          <a href="#mcont" class="ham-opt">Contact</a>
+      </span>
+    </nav>
+
+
+
+
+
+    <section>
+        <div class="profilepic">
+            <div class="profilephoto">
+                <img class="pp" src="c:\Users\hamdan fudail\Downloads\WhatsApp Image 2025-08-11 at 10.14.53 PM.jpeg" alt="profile photo">
+            </div>
+        </div>
+        <div class="sectiontext">
+            <h4 class="hello">Hello, I'm</h4>
+            <h1 class="name">Syed sumama</h1>
+            <h2 class="job">Frontend Developer</h2>
+            <div class="twobuttons">
+                <button class="samebutton cv">Download CV</button>
+                <button class="samebutton contact"><a href="#mcont" class="sam">Contact info</a></button>
+            </div>
+            <div class="inandgit">
+                <a href="https://in.linkedin.com/"><i class="fa-brands fa-linkedin-in clickicons linkedin"></i></a>
+                <a href="https://github.com/JemimahPrashanth"><i class="fa-brands fa-github clickicons github"></i></a>
+            </div>
+        </div>
+    </section>
+    <div class="midabout" id="mabout">
+        <p class="knowmore">Get To Know More</p>
+        <h1 class="aboutme">About Me</h1>
+    </div>
+    <div class="exedu">
+        <div class="midphoto">
+            <img src="https://raw.githubusercontent.com/JemimahPrashanth/Portfolio/ee038450d153701fd83f43f079fe309349ad57ae/asset/img/mid%20photo.png" style="border-radius: 30px;" height="100%">
+        </div>
+        <div class="sep">
+            <div class="topsep">
+                <div class="experience">
+                        <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/experience.png" alt="Experience icon" class="icon" height="50px">
+                        <h3>Experience</h3>
+                        <p>2+ years <br>Frontend Development</p>
+                </div>
+                <div class="education">
+                    <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/education.png" alt="Experience icon" class="icon" height="50px">
+                        <h3>Education</h3>
+                        <p>Bachelor Of Computer Applications</p>
+                </div>
+            </div>
+            <p class="sepeducontent">
+                Hi, I'm a passionate and curious web developer currently pursuing my studies in web development. I specialize in building responsive, user-friendly websites using HTML, CSS, JavaScript, and modern frameworks like React.
+                I enjoy turning ideas into functional and visually appealing digital experiences. Whether it's a small project or a full website, I approach each challenge with a strong problem-solving mindset and a desire to learn and grow.
+                Right now, I’m focused on expanding my skills in full-stack development and working on real-world projects to strengthen my portfolio. I'm always open to collaboration, feedback, and new learning opportunities.
+                Let’s build something great together!
+            </p>
+        </div>
+    </div>
+
+    <div class="midabout" id="mexp">
+        <p class="knowmore">Explore My</p>
+        <h1 class="aboutme">Experience</h1>
+    </div>
+
+    <div class="experience-details-container">
+        <div class="about-containers">
+          <div class="details-container">
+            <h2 class="experience-sub-title">Frontend Development</h2>
+            <div class="article-container">
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>HTML</h3>
+                  <p>Experienced</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>CSS</h3>
+                  <p>Experienced</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>React</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>JavaScript</h3>
+                  <p>Basic</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>TypeScript</h3>
+                  <p>Basic</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>Material UI</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="details-container">
+            <h2 class="experience-sub-title">Frontend Development</h2>
+            <div class="article-container">
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>PostgreSQL</h3>
+                  <p>Basic</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>Node JS</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>Express JS</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/checkmark.png" alt="Experience icon" class="icon">
+                <div>
+                  <h3>Git</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    <div class="midabout" id="mproj">
+        <p class="knowmore">Browse My Recent</p>
+        <h1 class="aboutme">Projects</h1>
+    </div>
+
+    <div class="portfolio-container">
+  <div class="project-card-wrapper">
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/project-1.png" alt="Project One">
+      </div>
+      <h2 class="project-title">TalkChat App</h2>
+      <div class="project-buttons">
+        <button class="btn btn-outline" onclick="location.href='https://github.com/'">GitHub</button>
+        <button class="btn btn-outline" onclick="location.href='https://github.com/'">Live Demo</button>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/project-2.png" alt="Project Two">
+      </div>
+      <h2 class="project-title">Reminder App</h2>
+      <div class="project-buttons">
+        <button class="btn btn-outline" onclick="location.href='https://github.com/'">GitHub</button>
+        <button class="btn btn-outline" onclick="location.href='https://github.com/'">Live Demo</button>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://tangerine-hummingbird-1479b6.netlify.app/assets/project-3.png" alt="Project Three">
+      </div>
+      <h2 class="project-title">Food Ordering App</h2>
+      <div class="project-buttons">
+        <button class="btn btn-outline" onclick="location.href='https://github.com/'">GitHub</button>
+        <button class="btn btn-outline" onclick="location.href='https://github.com/'">Live Demo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="midabout" id="mcont">
+        <p class="knowmore">Get in Touch</p>
+        <h1 class="aboutme">Contact Me</h1>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-box">
+            <a href="https://mail.google.com/" class="contact-link">
+                <i class="fas fa-envelope"></i>
+                <span>rakshajemi@gmail.com</span>
+            </a>
+            <a href="https://in.linkedin.com/" class="contact-link">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+            </a>
+        </div>
+
+        <footer class="contact-footer">
+            <nav class="footer-nav">
+                <a href="#mabout" class="botan">About</a>
+                <a href="#mexp" class="botan">Experience</a>
+                <a href="#mproj" class="botan">Projects</a>
+                <a href="#mcont" class="botan">Contact</a>
+            </nav>
+            <p class="footer-copy">Copyright © 2025 Jemimah Prashanth. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+
+  const hamLinks = document.querySelectorAll('.ham-opt');
+  const toggleCheckbox = document.getElementById('toggle');
+
+  hamLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      toggleCheckbox.checked = false;
+    });
+  });
+</script>
+
+</body>
+</html>
